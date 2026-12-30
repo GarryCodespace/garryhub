@@ -119,8 +119,8 @@
         .portfolio-switch-control {
             position: relative;
             display: inline-grid;
-            grid-template-columns: 1fr 1fr;
-            width: min(100%, 268px);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: min(100%, 510px);
             padding: 4px;
             border: 1px solid rgba(255, 255, 255, 0.42);
             border-radius: 999px;
@@ -145,7 +145,7 @@
             top: 4px;
             bottom: 4px;
             left: 4px;
-            width: calc(50% - 4px);
+            width: calc((100% - 8px) / 3);
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.9);
             box-shadow:
@@ -155,8 +155,12 @@
             transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .portfolio-switch-control[data-active="hardware"]::before {
+        .portfolio-switch-control[data-active="software"]::before {
             transform: translateX(100%);
+        }
+
+        .portfolio-switch-control[data-active="hardware"]::before {
+            transform: translateX(200%);
         }
 
         html[data-theme="dark"] .portfolio-switch-control::before {
@@ -386,6 +390,68 @@
             text-transform: uppercase;
         }
 
+        .power-electronics-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .power-electronics-gallery a {
+            display: block;
+            min-width: 0;
+        }
+
+        .power-electronics-gallery img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            object-position: 85% 70%;
+        }
+
+        #work-projects {
+            width: min(100%, 720px);
+            margin-inline: auto;
+        }
+
+        #work-projects .project-body {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        #work-projects .project-heading h2 {
+            font-size: 1.6rem;
+        }
+
+        .dc-figure img {
+            display: block;
+            width: 100%;
+        }
+
+        .dc-figure .scope-trace {
+            aspect-ratio: 6 / 5;
+            object-fit: cover;
+            object-position: center 61%;
+        }
+
+        .dc-figure figcaption {
+            margin-top: 6px;
+            color: var(--muted);
+            font: 500 0.9rem/1.5 "Instrument Sans", Arial, sans-serif;
+        }
+
+        #work-projects .katex {
+            display: block;
+            overflow-x: auto;
+            padding: 6px 0;
+            font-size: 1.08rem;
+        }
+
+        #work-projects .project-section p {
+            color: var(--text);
+            font: 500 0.91rem/1.5 "Instrument Sans", Arial, sans-serif;
+        }
+
         .project-section ul {
             display: grid;
             gap: 8px;
@@ -532,6 +598,7 @@
                 padding: 18px;
             }
 
+            .power-electronics-gallery,
             .project-index,
             .project-columns,
             .skills-grid {
@@ -583,13 +650,14 @@
             <main class="content">
                 <div class="portfolio-shell">
                     <div class="portfolio-switch" aria-label="Project category">
-                        <div class="portfolio-switch-control" data-active="software" role="tablist" aria-label="Project category">
-                            <button class="portfolio-tab" id="software-tab" type="button" role="tab" aria-selected="true" aria-controls="software-projects" data-project-tab="software">Software</button>
+                        <div class="portfolio-switch-control" data-active="work" role="tablist" aria-label="Project category">
+                            <button class="portfolio-tab" id="work-tab" type="button" role="tab" aria-selected="true" aria-controls="work-projects" data-project-tab="work">Work</button>
+                            <button class="portfolio-tab" id="software-tab" type="button" role="tab" aria-selected="false" aria-controls="software-projects" data-project-tab="software">Software</button>
                             <button class="portfolio-tab" id="hardware-tab" type="button" role="tab" aria-selected="false" aria-controls="hardware-projects" data-project-tab="hardware">Hardware</button>
                         </div>
                     </div>
 
-                    <section class="portfolio-group portfolio-timeline" id="software-projects" role="tabpanel" aria-labelledby="software-tab" data-project-panel="software">
+                    <section class="portfolio-group portfolio-timeline" id="software-projects" role="tabpanel" aria-labelledby="software-tab" data-project-panel="software" hidden>
                         <article class="project-card">
                             <div class="project-index">
                                 <div>
@@ -986,6 +1054,77 @@
                             </div>
                         </article>
                     </section>
+
+                    <div class="portfolio-group" id="work-projects" role="tabpanel" aria-labelledby="work-tab" data-project-panel="work">
+                        <article>
+                            <div class="project-body">
+                                <div class="project-heading">
+                                    <h2>DC-DC Converter Testing and Debugging</h2>
+                                    <p>My goal was to improve power efficiency while keeping the 5 V output stable. I investigated why the JWH51480 buck converter fell below that target under load with a nominal 39 V input.</p>
+                                </div>
+                                <figure class="dc-figure">
+                                    <a href="portfolio-images/dc-schematic.png" target="_blank" rel="noopener">
+                                        <img src="portfolio-images/dc-schematic.png" width="1018" height="440" style="height: auto" alt="JWH51480 buck converter schematic from B+ to the 5 V output, with handwritten test annotations">
+                                    </a>
+                                    <figcaption>Original circuit before the R36 change: 200 &Omega; at the input and a 33 &micro;H inductor at the output.</figcaption>
+                                </figure>
+                                <div class="power-electronics-gallery">
+                                    <a href="portfolio-images/dc-board-0.webp" target="_blank" rel="noopener">
+                                        <img src="portfolio-images/dc-preview-0.webp" alt="PCB with the U3 converter, connectors and battery terminals">
+                                    </a>
+                                    <a href="portfolio-images/dc-board-1.webp" target="_blank" rel="noopener">
+                                        <img src="portfolio-images/dc-preview-1.webp" alt="Reverse side of the PCB with test leads attached near the converter circuit">
+                                    </a>
+                                </div>
+                                <div class="project-columns">
+                                    <section class="project-section">
+                                        <h3>Circuit change</h3>
+                                        <p>I replaced the 200 &Omega; input resistor (R36) with a 10 &Omega; resistor to reduce the voltage drop during current pulses.</p>
+                                    </section>
+                                    <section class="project-section">
+                                        <h3>Measurements</h3>
+                                        <p>At light load, I measured a switch on-time of 295.6 ns, within 4% of the 308 ns estimate. During a voltage drop, the pulses shortened to about 43 ns.</p>
+                                    </section>
+                                    <section class="project-section">
+                                        <h3>Next test</h3>
+                                        <p>The short pulses suggested current limiting. I still need to check whether the 33 &micro;H, 100 mA inductor saturates or the input voltage dips under load.</p>
+                                    </section>
+                                </div>
+                                <figure class="dc-figure">
+                                    <a href="portfolio-images/dc-scope.webp" target="_blank" rel="noopener">
+                                        <img class="scope-trace" src="portfolio-images/dc-scope-preview.webp" loading="lazy" alt="Tektronix MSO 2024B trace showing unevenly spaced switching pulses followed by damped ringing">
+                                    </a>
+                                    <figcaption>I measured the switching voltage where the JWH51480 chip&rsquo;s SW pin connects to inductor L1. The oscilloscope shows a pulse width of 305.1 ns, close to the 308 ns estimate.</figcaption>
+                                </figure>
+                                <section class="project-heading">
+                                    <h2>Reading the switching waveform</h2>
+                                    <p>Constant on-time (COT) control explains why the pulses can stay nearly the same width even as the gaps between them change. At a fixed input and output voltage, the controller turns the high-side switch on for roughly the same time each cycle. As the load draws more current, the output capacitor discharges faster and the feedback signal calls for the next pulse sooner.</p>
+                                    <p>For a 39 V input and a 5 V output, I used the ideal buck converter in continuous conduction as a reference. At a nominal 416.63 kHz, the duty cycle and switching period give the expected on-time:</p>
+                                    <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>39</mn></mfrac><mo>≈</mo><mn>12.8</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">D=\frac{V_{\rm out}}{V_{\rm in}}=\frac{5}{39}\approx12.8\%</annotation></semantics></math></span>
+                                    <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>T</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>416.63</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mrow></mfrac><mo>≈</mo><mn>2.40</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">T=\frac{1}{416.63\,\mathrm{kHz}}\approx2.40\,\mu\mathrm{s}</annotation></semantics></math></span>
+                                    <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>t</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mi>D</mi><mi>T</mi><mo>≈</mo><mn>308</mn><mtext> </mtext><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">t_{\rm on}=DT\approx308\,\mathrm{ns}</annotation></semantics></math></span>
+                                    <p>My 295.6 ns light-load measurement differed from that estimate by about 4%. I compared pulse widths, not the longer intervals between pulses during pulse skipping.</p>
+                                    <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∣</mi><mn>295.6</mn><mo>−</mo><mn>308</mn><mi mathvariant="normal">∣</mi></mrow><mn>308</mn></mfrac><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi><mo>≈</mo><mn>4.0</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\frac{|295.6-308|}{308}\times100\%\approx4.0\%</annotation></semantics></math></span>
+                                    <p>DCM and CCM describe a different part of the circuit: what happens to the inductor current between pulses.</p>
+                                </section>
+                                <section class="project-section">
+                                    <h3>Discontinuous conduction mode (DCM)</h3>
+                                    <p>At light load, the inductor current falls to zero and stays there until the next pulse. The output capacitor supplies the load during that gap. In my no-load capture, the switch node rang briefly before settling near 5 V. The long gaps suggest pulse skipping, which can improve light-load efficiency by reducing switching losses.</p>
+                                    <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>i</mi><mi>L</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mspace width="1em"/><mtext>for a nonzero interval</mtext></mrow><annotation encoding="application/x-tex">i_L(t)=0\quad\text{for a nonzero interval}</annotation></semantics></math></span>
+                                </section>
+                                <section class="project-section">
+                                    <h3>Continuous conduction mode (CCM)</h3>
+                                    <p>At higher load, the next pulse starts before the inductor current reaches zero. In my heavier-load capture, the switch node stayed near 0 V between regularly spaced pulses, without the ringing seen at light load. That pattern was consistent with CCM.</p>
+                                    <p>For an ideal triangular current waveform, the minimum inductor current is the average output current minus half the peak-to-peak ripple:</p>
+                                    <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi>L</mi><mo separator="true">,</mo><mi>min</mi><mo>⁡</mo></mrow></msub><mo>=</mo><msub><mi>I</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>−</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><msub><mi>I</mi><mi>L</mi></msub></mrow><mn>2</mn></mfrac><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I_{L,\min}=I_{\rm out}-\frac{\Delta I_L}{2}&gt;0</annotation></semantics></math></span>
+                                    <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>I</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo stretchy="false">)</mo><msub><mi>t</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><mi>L</mi></mfrac></mrow><annotation encoding="application/x-tex">\Delta I_L=\frac{(V_{\rm in}-V_{\rm out})t_{\rm on}}{L}</annotation></semantics></math></span>
+                                    <p>Here, L is the inductance and &Delta;I<sub>L</sub> is the peak-to-peak ripple current. At the boundary between CCM and DCM, the current just touches zero.</p>
+                                    <p>That distinction helped me spot the fault: the pulse width itself dropped to about 43 ns, rather than just the gap between pulses getting shorter.</p>
+                                </section>
+                            </div>
+                        </article>
+
+                    </div>
 
                     <div class="portfolio-group" id="hardware-projects" role="tabpanel" aria-labelledby="hardware-tab" data-project-panel="hardware" hidden>
                     <section class="additional-section" aria-labelledby="additional-heading">
@@ -1394,18 +1533,30 @@
         portfolioTabs.forEach((tab) => {
             tab.addEventListener("click", () => {
                 const selectedCategory = tab.dataset.projectTab;
+                if (selectedCategory === "work") {
+                    history.replaceState(null, "", "#work");
+                } else if (location.hash === "#work") {
+                    history.replaceState(null, "", location.pathname + location.search);
+                }
 
                 portfolioTabs.forEach((item) => {
                     item.setAttribute("aria-selected", String(item === tab));
                 });
 
+                portfolioSwitch.dataset.active = selectedCategory;
                 portfolioPanels.forEach((panel) => {
                     panel.hidden = panel.dataset.projectPanel !== selectedCategory;
                 });
-
-                portfolioSwitch.dataset.active = selectedCategory;
             });
         });
+
+        function showWork() {
+            if (location.hash !== "#work") return;
+            document.getElementById("work-tab").click();
+        }
+
+        window.addEventListener("hashchange", showWork);
+        showWork();
     </script>
 </body>
 </html>
